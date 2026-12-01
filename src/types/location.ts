@@ -7,19 +7,20 @@ type osm_type = 'N' | 'R' | 'W'
 
 interface Location {
   country: string
-  id: number
   latitude: number
   longitude: number
   name: string
   osm_id: number
   osm_type: osm_type
   state: string
-  type: string
+  type: OsmValue
 }
 
 interface LocationBoundary {
+  bounding_box: [number, number, number, number]
   coordinates: NestedPosition
-  osm_id: number
+  country_code: string
+  location_type: OsmValue
   type: GeoJsonTypes
 }
 

@@ -8,9 +8,9 @@ import {
 } from '@/types'
 
 export type Actions = {
-  addCountryHistoricalEvents: (historicalEvents: HistoricalEvent) => void
+  addLocationHistoricalEvents: (historicalEvents: HistoricalEvent) => void
   addMapHistoricalEvents: (historicalEvent: HistoricalEvent) => void
-  resetCountryHistoricalEvents: () => void
+  resetLocationHistoricalEvents: () => void
   setActiveEventId: (eventId: number) => void
   setEventsCalculatedCenter: (center: MapCenter) => void
   setLocationBoundary: (locationBoundary: LocationBoundary | null) => void
@@ -19,8 +19,8 @@ export type Actions = {
 }
 export type State = {
   activeEventId: number
-  countryHistoricalEvents: Map<number, HistoricalEvent>
   eventsCalculatedCenter: MapCenter
+  locationHistoricalEvents: Map<number, HistoricalEvent>
   mapHistoricalEvents: Map<number, HistoricalEvent>
   locationBoundary: LocationBoundary | null
   mapCenter: MapCenter
@@ -30,8 +30,8 @@ export type Store = State & Actions
 
 export const defaultInitState: State = {
   activeEventId: 0,
-  countryHistoricalEvents: new Map(),
   eventsCalculatedCenter: { lat: 0, long: 0, zoom: 0 },
+  locationHistoricalEvents: new Map(),
   mapHistoricalEvents: new Map(),
   locationBoundary: null,
   mapCenter: { lat: 0, long: 0, zoom: 0 },
@@ -41,9 +41,9 @@ export const defaultInitState: State = {
 export const createStateStore = (initState: State = defaultInitState) => {
   return createStore<Store>()((set) => ({
     ...initState,
-    addCountryHistoricalEvents: (historicalEvent: HistoricalEvent) =>
+    addLocationHistoricalEvents: (historicalEvent: HistoricalEvent) =>
       set((state) => ({
-        countryHistoricalEvents: state.countryHistoricalEvents.set(
+        locationHistoricalEvents: state.locationHistoricalEvents.set(
           historicalEvent.id,
           historicalEvent
         )
@@ -55,8 +55,8 @@ export const createStateStore = (initState: State = defaultInitState) => {
           historicalEvent
         )
       })),
-    resetCountryHistoricalEvents: () =>
-      set({ countryHistoricalEvents: new Map() }),
+    resetLocationHistoricalEvents: () =>
+      set({ locationHistoricalEvents: new Map() }),
     setActiveEventId: (eventId: number) => set({ activeEventId: eventId }),
     setEventsCalculatedCenter: (center: MapCenter) =>
       set({ eventsCalculatedCenter: center }),

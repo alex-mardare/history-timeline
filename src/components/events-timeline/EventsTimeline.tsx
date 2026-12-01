@@ -3,17 +3,17 @@ import L from 'leaflet'
 import { useEffect, useRef } from 'react'
 import { useShallow } from 'zustand/shallow'
 
-import { useSelectHistoricalEventsByPresentCountry } from '@/hooks/useSelectHistoricalEventsByPresentCountry'
+import { useSelectHistoricalEventsByLocationType } from '@/hooks/useSelectHistoricalEventsByLocationType'
 import { useStateStore } from '@/providers/storeProvider'
-import { HistoricalEvent } from '@/types'
+import { HistoricalEvent, LocationBoundary } from '@/types'
 
 import styles from './EventsTimeline.module.css'
 
 interface EventsTimelineProps {
-  locationOsmId: number
+  locationBoundary: LocationBoundary
 }
 
-function EventsTimeline({ locationOsmId }: EventsTimelineProps) {
+function EventsTimeline({ locationBoundary }: EventsTimelineProps) {
   const { activeEventId, setActiveEventId } = useStateStore(
     useShallow((state) => ({
       activeEventId: state.activeEventId,
@@ -24,7 +24,7 @@ function EventsTimeline({ locationOsmId }: EventsTimelineProps) {
   const sliderRef = useRef<HTMLDivElement>(null)
 
   const { historicalEvents, isLoading } =
-    useSelectHistoricalEventsByPresentCountry(locationOsmId)
+    useSelectHistoricalEventsByLocationType(locationBoundary)
 
   let sliderHistoricalEvents = historicalEvents.map(
     (_: HistoricalEvent, index) => ({

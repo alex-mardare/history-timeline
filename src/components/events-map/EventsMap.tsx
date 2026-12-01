@@ -18,14 +18,14 @@ import styles from './EventsMap.module.css'
 function EventsMap(): React.JSX.Element {
   const {
     activeEventId,
-    countryHistoricalEvents,
+    locationHistoricalEvents,
     mapHistoricalEvents,
     locationBoundary,
     mapCenter
   } = useStateStore(
     useShallow((state) => ({
       activeEventId: state.activeEventId,
-      countryHistoricalEvents: state.countryHistoricalEvents,
+      locationHistoricalEvents: state.locationHistoricalEvents,
       mapHistoricalEvents: state.mapHistoricalEvents,
       locationBoundary: state.locationBoundary,
       mapCenter: state.mapCenter
@@ -37,8 +37,8 @@ function EventsMap(): React.JSX.Element {
   )
 
   useEffect(() => {
-    setActiveEvent(countryHistoricalEvents.get(activeEventId))
-  }, [activeEventId, countryHistoricalEvents])
+    setActiveEvent(locationHistoricalEvents.get(activeEventId))
+  }, [activeEventId, locationHistoricalEvents])
 
   return (
     <>
@@ -56,7 +56,7 @@ function EventsMap(): React.JSX.Element {
         {locationBoundary && (
           <GeoJSON
             data={locationBoundary}
-            key={locationBoundary.osm_id}
+            key={locationBoundary.country_code}
             style={{
               color: '#228be6',
               weight: 3,
@@ -67,7 +67,7 @@ function EventsMap(): React.JSX.Element {
           />
         )}
         {locationBoundary && (
-          <EventsTimeline locationOsmId={locationBoundary.osm_id} />
+          <EventsTimeline locationBoundary={locationBoundary} />
         )}
         <EventCard event={activeEvent} />
       </MapContainer>

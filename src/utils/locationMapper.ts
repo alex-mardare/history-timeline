@@ -121,7 +121,6 @@ const mapPhotonLocation = (location: PhotonLocation): Location => {
 
   return {
     country: location.properties.country,
-    id: location.properties.osm_id,
     latitude: location.geometry.coordinates[1],
     longitude: location.geometry.coordinates[0],
     name: location.properties.name,

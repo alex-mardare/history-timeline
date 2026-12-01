@@ -14,7 +14,7 @@ function ResetMapButton({ resetSearchText, searchText }: ResetMapButtonProps) {
     eventsCalculatedCenter,
     locationBoundary,
     mapCenter,
-    resetCountryHistoricalEvents,
+    resetLocationHistoricalEvents,
     setActiveEventId,
     setLocationBoundary,
     setMapCenter
@@ -23,7 +23,7 @@ function ResetMapButton({ resetSearchText, searchText }: ResetMapButtonProps) {
       eventsCalculatedCenter: state.eventsCalculatedCenter,
       locationBoundary: state.locationBoundary,
       mapCenter: state.mapCenter,
-      resetCountryHistoricalEvents: state.resetCountryHistoricalEvents,
+      resetLocationHistoricalEvents: state.resetLocationHistoricalEvents,
       setActiveEventId: state.setActiveEventId,
       setLocationBoundary: state.setLocationBoundary,
       setMapCenter: state.setMapCenter
@@ -38,7 +38,7 @@ function ResetMapButton({ resetSearchText, searchText }: ResetMapButtonProps) {
       setLocationBoundary(null)
       clearSearchText()
       setActiveEventId(0)
-      resetCountryHistoricalEvents()
+      resetLocationHistoricalEvents()
     }
     if (eventsCalculatedCenter !== mapCenter) {
       setMapCenter(eventsCalculatedCenter)

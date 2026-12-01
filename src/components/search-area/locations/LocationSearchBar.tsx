@@ -25,8 +25,7 @@ interface LocationSearchBarProps {
 }
 
 type OnClickFocusEvent =
-  | React.FocusEvent<HTMLInputElement>
-  | React.MouseEvent<HTMLInputElement>
+  React.FocusEvent<HTMLInputElement> | React.MouseEvent<HTMLInputElement>
 
 function LocationSearchBar({
   searchText,
@@ -53,8 +52,12 @@ function LocationSearchBar({
     searchLocationBoundary(location).then((result) => {
       if (result?.length > 0) {
         const locationBoundary: LocationBoundary = {
+          bounding_box: result[0].boundingbox.map((coord: string) =>
+            parseFloat(coord)
+          ),
           coordinates: coordinatesFormatter(result[0].geojson.coordinates),
-          osm_id: result[0].osm_id,
+          country_code: result[0].address.country_code.toUpperCase(),
+          location_type: location.type,
           type: result[0].geojson.type
         }
         setLocationBoundary(locationBoundary)
@@ -104,7 +107,7 @@ function LocationSearchBar({
         const subLabel = mapLocationSubLabel(location)
         return (
           <Combobox.Option
-            key={location.id}
+            key={location.osm_id}
             onClick={() => {
               onClickComboboxOption(location)
             }}

@@ -13,6 +13,7 @@ interface HistoricalEvent extends Omit<
   | 'event_time'
   | 'historical_event_category_id'
   | 'historical_state_id'
+  | 'historical_state_subdivision_id'
   | 'updated_at'
 > {
   eventDate: string | null
