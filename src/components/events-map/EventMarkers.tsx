@@ -107,6 +107,17 @@ const EventMarkers = ({ historicalEvents }: EventMarkersProps) => {
               icon={clusterIcon(styles['marker-cluster'], point_count)}
               key={`cluster-${cluster.id}`}
               position={[latitude, longitude]}
+              eventHandlers={{
+                click: () => {
+                  const expansionZoom =
+                    supercluster?.getClusterExpansionZoom(cluster.id)
+                  if (expansionZoom !== undefined) {
+                    map.setView([latitude, longitude], expansionZoom, {
+                      animate: true
+                    })
+                  }
+                }
+              }}
               ref={(marker) => {
                 if (hasActiveEvent && marker) {
                   marker.openPopup()

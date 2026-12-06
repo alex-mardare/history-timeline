@@ -20,6 +20,7 @@ interface LocationBoundary {
   bounding_box: [number, number, number, number]
   coordinates: NestedPosition
   country_code: string
+  location_name: string
   location_type: OsmValue
   type: GeoJsonTypes
 }

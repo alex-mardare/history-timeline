@@ -57,6 +57,7 @@ function LocationSearchBar({
           ),
           coordinates: coordinatesFormatter(result[0].geojson.coordinates),
           country_code: result[0].address.country_code.toUpperCase(),
+          location_name: location.name,
           location_type: location.type,
           type: result[0].geojson.type
         }

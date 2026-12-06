@@ -18,7 +18,8 @@ import { noHistoricalEventsLoading } from '@/utils/notifications'
 const useSelectHistoricalEventsByLocationType = (
   locationBoundary: LocationBoundary
 ) => {
-  const { bounding_box, country_code, location_type } = locationBoundary
+  const { bounding_box, country_code, location_name, location_type } =
+    locationBoundary
   const [south, north, west, east] = bounding_box
   const [historicalEvents, setHistoricalEvents] = useState<HistoricalEvent[]>(
     []
@@ -53,12 +54,13 @@ const useSelectHistoricalEventsByLocationType = (
               ? formattedEvents
               : formattedEvents.filter(
                   (event) =>
-                    event.latitude !== null &&
-                    event.longitude !== null &&
-                    isPointInBoundary(
-                      [event.longitude, event.latitude],
-                      locationBoundary
-                    )
+                    event.eventLocation === location_name ||
+                    (event.latitude !== null &&
+                      event.longitude !== null &&
+                      isPointInBoundary(
+                        [event.longitude, event.latitude],
+                        locationBoundary
+                      ))
                 )
           eventsInBoundary.forEach((event: HistoricalEvent) => {
             addLocationHistoricalEvents(event)
@@ -73,7 +75,8 @@ const useSelectHistoricalEventsByLocationType = (
         await handleQuery(
           getHistoricalEventsByBoundingBox(
             [south, north, west, east],
-            country_code
+            country_code,
+            location_name
           )
         )
       }

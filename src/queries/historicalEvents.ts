@@ -18,9 +18,13 @@ const getHistoricalEventsByPresentCountry = (countryCode: string) =>
 
 const getHistoricalEventsByBoundingBox = (
   boundingBox: LocationBoundary['bounding_box'],
-  countryCode: string
+  countryCode: string,
+  locationName: string
 ) => {
   const [south, north, west, east] = boundingBox
+  const escapedLocationName = locationName
+    .replace(/\\/g, '\\\\')
+    .replace(/"/g, '\\"')
 
   return supabaseClient
     .from('historical_events')
@@ -30,10 +34,9 @@ const getHistoricalEventsByBoundingBox = (
         historicalState:historical_states(name),
         historical_events_present_countries(present_countries(name, country_code))`
     )
-    .gte('latitude', south)
-    .lte('latitude', north)
-    .gte('longitude', west)
-    .lte('longitude', east)
+    .or(
+      `and(latitude.gte.${south},latitude.lte.${north},longitude.gte.${west},longitude.lte.${east}),event_location.eq."${escapedLocationName}"`
+    )
     .eq(
       'historical_events_present_countries.present_countries.country_code',
       countryCode
