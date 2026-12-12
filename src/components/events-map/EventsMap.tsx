@@ -18,23 +18,24 @@ import styles from './EventsMap.module.css'
 function EventsMap(): React.JSX.Element {
   const {
     activeEventId,
+    currentMapHistoricalEvents,
     locationHistoricalEvents,
-    mapHistoricalEvents,
     locationBoundary,
     mapCenter
   } = useStateStore(
     useShallow((state) => ({
       activeEventId: state.activeEventId,
+      currentMapHistoricalEvents: state.currentMapHistoricalEvents,
       locationHistoricalEvents: state.locationHistoricalEvents,
-      mapHistoricalEvents: state.mapHistoricalEvents,
       locationBoundary: state.locationBoundary,
       mapCenter: state.mapCenter
     }))
   )
-  const historicalEvents = Array.from(mapHistoricalEvents.values())
   const [activeEvent, setActiveEvent] = useState<HistoricalEvent | undefined>(
     undefined
   )
+
+  const historicalEvents = Array.from(currentMapHistoricalEvents.values())
 
   useEffect(() => {
     setActiveEvent(locationHistoricalEvents.get(activeEventId))

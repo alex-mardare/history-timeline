@@ -6,26 +6,27 @@ import { useEffect, useState } from 'react'
 import { useShallow } from 'zustand/shallow'
 
 import { useStateStore } from '@/providers/storeProvider'
-import { HistoricalEvent } from '@/types'
 import { calculateMapCenter } from '@/utils/mapUtils'
 import { noHistoricalEventsLoading } from '@/utils/notifications'
 import { supabaseClient } from '@/utils/supabaseClient'
 
 const useSelectHistoricalEventsWithCoordinates = () => {
-  const [historicalEvents, setHistoricalEvents] = useState<HistoricalEvent[]>(
-    []
-  )
   const [error, setError] = useState<PostgrestError | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
-  const { addMapHistoricalEvents, setEventsCalculatedCenter, setMapCenter } =
-    useStateStore(
-      useShallow((state) => ({
-        addMapHistoricalEvents: state.addMapHistoricalEvents,
-        setEventsCalculatedCenter: state.setEventsCalculatedCenter,
-        setMapCenter: state.setMapCenter
-      }))
-    )
+  const {
+    setAllMapHistoricalEvents,
+    setCurrentMapHistoricalEvents,
+    setEventsCalculatedCenter,
+    setMapCenter
+  } = useStateStore(
+    useShallow((state) => ({
+      setAllMapHistoricalEvents: state.setAllMapHistoricalEvents,
+      setCurrentMapHistoricalEvents: state.setCurrentMapHistoricalEvents,
+      setEventsCalculatedCenter: state.setEventsCalculatedCenter,
+      setMapCenter: state.setMapCenter
+    }))
+  )
 
   useEffect(() => {
     async function selectHistoricalEvents() {
@@ -48,10 +49,8 @@ const useSelectHistoricalEventsWithCoordinates = () => {
         handleNoData()
       } else {
         if (data) {
-          data.forEach((event: HistoricalEvent) => {
-            addMapHistoricalEvents(event)
-          })
-          setHistoricalEvents(data)
+          setAllMapHistoricalEvents(data)
+          setCurrentMapHistoricalEvents(data)
 
           const calculatedCenter = calculateMapCenter(data)
           setMapCenter(calculatedCenter)
@@ -61,9 +60,14 @@ const useSelectHistoricalEventsWithCoordinates = () => {
     }
 
     selectHistoricalEvents().finally(() => setIsLoading(false))
-  }, [addMapHistoricalEvents, setEventsCalculatedCenter, setMapCenter])
+  }, [
+    setAllMapHistoricalEvents,
+    setCurrentMapHistoricalEvents,
+    setEventsCalculatedCenter,
+    setMapCenter
+  ])
 
-  return { historicalEvents, isLoading, error }
+  return { isLoading, error }
 }
 
 export { useSelectHistoricalEventsWithCoordinates }

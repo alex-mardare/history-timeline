@@ -26,9 +26,9 @@ const useSelectHistoricalEventsByLocationType = (
   )
   const [error, setError] = useState<PostgrestError | Error | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
-  const { addLocationHistoricalEvents } = useStateStore(
+  const { setLocationHistoricalEvents } = useStateStore(
     useShallow((state) => ({
-      addLocationHistoricalEvents: state.addLocationHistoricalEvents
+      setLocationHistoricalEvents: state.setLocationHistoricalEvents
     }))
   )
 
@@ -62,9 +62,7 @@ const useSelectHistoricalEventsByLocationType = (
                         locationBoundary
                       ))
                 )
-          eventsInBoundary.forEach((event: HistoricalEvent) => {
-            addLocationHistoricalEvents(event)
-          })
+          setLocationHistoricalEvents(eventsInBoundary)
           setHistoricalEvents(eventsInBoundary)
         }
       }
@@ -96,12 +94,12 @@ const useSelectHistoricalEventsByLocationType = (
       })
       .finally(() => setIsLoading(false))
   }, [
-    addLocationHistoricalEvents,
     east,
     location_type,
     north,
     country_code,
     locationBoundary,
+    setLocationHistoricalEvents,
     south,
     west
   ])

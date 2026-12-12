@@ -6,7 +6,7 @@ import useSupercluster from 'use-supercluster'
 
 import { EventPopup } from '@/components/event-display/EventPopup'
 import { EventMarkerMemo } from '@/components/events-map/EventMarker'
-import { clusterIcon } from '@/components/leaflet-icons/clusterIcon'
+import { clusterIcon } from '@/components/icons/clusterIcon'
 import { useStateStore } from '@/providers/storeProvider'
 import { HistoricalEvent } from '@/types'
 
@@ -109,8 +109,9 @@ const EventMarkers = ({ historicalEvents }: EventMarkersProps) => {
               position={[latitude, longitude]}
               eventHandlers={{
                 click: () => {
-                  const expansionZoom =
-                    supercluster?.getClusterExpansionZoom(cluster.id)
+                  const expansionZoom = supercluster?.getClusterExpansionZoom(
+                    cluster.id
+                  )
                   if (expansionZoom !== undefined) {
                     map.setView([latitude, longitude], expansionZoom, {
                       animate: true

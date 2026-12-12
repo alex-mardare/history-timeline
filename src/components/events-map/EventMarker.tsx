@@ -2,7 +2,7 @@ import { memo } from 'react'
 import { Marker } from 'react-leaflet'
 
 import { EventPopup } from '@/components/event-display/EventPopup'
-import { mapPopupIcon } from '@/components/leaflet-icons/mapPopupIcon'
+import { mapPopupIcon } from '@/components/icons/mapPopupIcon'
 import { HistoricalEvent } from '@/types'
 
 interface EventMarkerProps {

@@ -24,8 +24,7 @@ interface EventSearchBarProps {
 }
 
 type OnClickFocusEvent =
-  | React.FocusEvent<HTMLInputElement>
-  | React.MouseEvent<HTMLInputElement>
+  React.FocusEvent<HTMLInputElement> | React.MouseEvent<HTMLInputElement>
 
 function EventSearchBar({
   historicalEvents,
@@ -35,9 +34,9 @@ function EventSearchBar({
   const comboboxStore = useCombobox({
     onDropdownClose: () => comboboxStore.resetSelectedOption()
   })
-  const { mapHistoricalEvents, mapCenter, setMapCenter } = useStateStore(
+  const { currentMapHistoricalEvents, mapCenter, setMapCenter } = useStateStore(
     useShallow((state) => ({
-      mapHistoricalEvents: state.mapHistoricalEvents,
+      currentMapHistoricalEvents: state.currentMapHistoricalEvents,
       mapCenter: state.mapCenter,
       setMapCenter: state.setMapCenter
     }))
@@ -54,7 +53,7 @@ function EventSearchBar({
   }, [historicalEvents])
 
   const centerMapOnEvent = (eventId: number) => {
-    const selectedEvent = mapHistoricalEvents.get(eventId)
+    const selectedEvent = currentMapHistoricalEvents.get(eventId)
     setMapCenter({
       lat: selectedEvent?.latitude ?? mapCenter.lat,
       long: selectedEvent?.longitude ?? mapCenter.long,
