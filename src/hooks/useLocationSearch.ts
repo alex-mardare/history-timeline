@@ -1,6 +1,5 @@
 import { Dispatch, SetStateAction, useRef } from 'react'
 
-import { URLs } from '@/constants'
 import type { Location, PhotonLocation } from '@/types'
 import { locationSearchFormatter } from '@/utils/formatter'
 import { filterLocationTypeByCountry } from '@/utils/locationFilters'
@@ -21,9 +20,14 @@ export const useLocationSearch = (
     abortControllerRef.current = abortController
     try {
       const formattedLocationName = locationSearchFormatter(locationName)
-      const response = await fetch(
-        URLs.PHOTON_KOMOOT + '?q=' + formattedLocationName + '&limit=10'
-      )
+      const params = new URLSearchParams({ q: formattedLocationName })
+      const response = await fetch(`/api/location-search?${params}`, {
+        signal: abortController.signal
+      })
+
+      if (!response.ok) {
+        throw new Error(`Location search failed with status ${response.status}`)
+      }
 
       const data = await response.json()
       data?.features?.forEach((feature: PhotonLocation) => {
@@ -35,6 +39,9 @@ export const useLocationSearch = (
         }
       })
     } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') {
+        return
+      }
       console.error('Could not load location data:', error)
     }
   }
