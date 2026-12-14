@@ -8,7 +8,8 @@ import { useShallow } from 'zustand/shallow'
 import { useStateStore } from '@/providers/storeProvider'
 import { calculateMapCenter } from '@/utils/mapUtils'
 import { noHistoricalEventsLoading } from '@/utils/notifications'
-import { supabaseClient } from '@/utils/supabaseClient'
+import { getHistoricalEventsWithCoordinates } from '@/queries/historicalEvents'
+import { HistoricalEvent } from '@/types'
 
 const useSelectHistoricalEventsWithCoordinates = () => {
   const [error, setError] = useState<PostgrestError | null>(null)
@@ -31,32 +32,34 @@ const useSelectHistoricalEventsWithCoordinates = () => {
   useEffect(() => {
     async function selectHistoricalEvents() {
       setIsLoading(true)
-      const { data, error } = await supabaseClient
-        .from('historical_events')
-        .select(
-          `id, name, eventDate:event_date, eventTime:event_time, description, latitude, longitude, eventLocation:event_location, realLocation:approximate_real_location,
-                historicalEventCategory:historical_event_categories(name),
-                historicalState:historical_states(name)
-                `
-        )
-        .not('latitude', 'is', null)
-        .not('longitude', 'is', null)
-      if (error) {
-        setError(error)
-        const handleNoData = () => {
-          notifications.show(noHistoricalEventsLoading)
-        }
-        handleNoData()
-      } else {
-        if (data) {
-          setAllMapHistoricalEvents(data)
-          setCurrentMapHistoricalEvents(data)
+      const handleQuery = async (
+        query: ReturnType<typeof getHistoricalEventsWithCoordinates>
+      ) => {
+        const { data, error } = await query
+        if (error) {
+          setError(error)
+          const handleNoData = () => {
+            notifications.show(noHistoricalEventsLoading)
+          }
+          handleNoData()
+        } else if (data) {
+          const formattedEvents: HistoricalEvent[] = data.map((event) => ({
+            ...event,
+            presentCountry:
+              event.historical_events_present_countries?.[0]
+                ?.present_countries ?? null
+          }))
 
-          const calculatedCenter = calculateMapCenter(data)
+          setAllMapHistoricalEvents(formattedEvents)
+          setCurrentMapHistoricalEvents(formattedEvents)
+
+          const calculatedCenter = calculateMapCenter(formattedEvents)
           setMapCenter(calculatedCenter)
           setEventsCalculatedCenter(calculatedCenter)
         }
       }
+
+      await handleQuery(getHistoricalEventsWithCoordinates())
     }
 
     selectHistoricalEvents().finally(() => setIsLoading(false))
